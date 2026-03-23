@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pressure Decay Test — Leak Cost Calculator | Mattel MBK Plant</title>
+  <title>Pressure Decay — Annual Leak Cost Calculator | Mattel Global Engineering</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -49,11 +49,11 @@
       background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.65);
       font-size: 0.73rem; padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12);
     }
-    .topnav-plant { color: var(--yellow); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }
+    .topnav-std { color: var(--yellow); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }
 
     /* ── HERO ── */
     .hero {
-      background: linear-gradient(135deg, var(--dark) 0%, var(--mid) 60%, #4a1a2e 100%);
+      background: linear-gradient(135deg, var(--dark) 0%, var(--mid) 60%, #2a1a3a 100%);
       padding: 52px 32px 44px; text-align: center; position: relative; overflow: hidden;
     }
     .hero::before {
@@ -82,6 +82,15 @@
     .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
     .section-label h2 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #999; white-space: nowrap; }
     .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ── SITE INFO CARD ── */
+    .site-card {
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+      padding: 22px 28px; margin-bottom: 6px;
+      border-left: 4px solid var(--red);
+    }
+    .site-card-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
+    .site-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
 
     /* ── STEP CARDS ── */
     .step-card {
@@ -115,7 +124,7 @@
       background: var(--light); border-radius: 6px; padding: 3px 10px;
       display: inline-block; margin-top: 4px;
     }
-    .step-result-badge { text-align: right; flex-shrink: 0; min-width: 120px; }
+    .step-result-badge { text-align: right; flex-shrink: 0; min-width: 130px; }
     .step-result-badge .badge-label { font-size: 0.68rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.08em; }
     .step-result-badge .badge-value {
       font-size: 1.3rem; font-weight: 800; font-family: 'Courier New', monospace; line-height: 1.1; margin-top: 2px;
@@ -131,17 +140,20 @@
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 0.76rem; font-weight: 600; color: #666; }
     .field .input-wrap { position: relative; }
-    .field input {
+    .field input, .field select {
       width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
       padding: 10px 56px 10px 14px; font-size: 0.95rem; color: var(--dark);
       background: var(--light); outline: none;
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      appearance: none;
     }
-    .field input:focus { border-color: var(--red); background: #fff; box-shadow: 0 0 0 3px rgba(227,0,11,0.1); }
+    .field select { padding-right: 14px; cursor: pointer; }
+    .field input:focus, .field select:focus { border-color: var(--red); background: #fff; box-shadow: 0 0 0 3px rgba(227,0,11,0.1); }
     .field .unit-tag {
       position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
       font-size: 0.7rem; font-weight: 700; color: #bbb; pointer-events: none;
     }
+    .field-hint { font-size: 0.71rem; color: #aaa; margin-top: 2px; }
 
     .connector { text-align: center; color: #ccc; font-size: 1.3rem; padding: 4px 0; }
 
@@ -202,62 +214,7 @@
     .bi .bi-label { font-size: 0.63rem; color: rgba(255,255,255,0.3); }
     .bi .bi-value { font-size: 0.78rem; font-weight: 700; color: rgba(255,255,255,0.6); font-family: 'Courier New', monospace; }
 
-    .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 26px; }
-    .info-card { background: var(--white); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); }
-    .info-card h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
-    .info-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
-    .info-card li { font-size: 0.79rem; color: #666; padding-left: 14px; position: relative; }
-    .info-card li::before { content: '▸'; position: absolute; left: 0; color: var(--yellow-dk); font-size: 0.65rem; top: 1px; }
-
-    .footer { background: var(--dark); color: rgba(255,255,255,0.3); text-align: center; padding: 18px; font-size: 0.74rem; }
-    .footer span { color: var(--red); }
-
-    /* ── MODE TOGGLE ── */
-    .mode-toggle-wrap {
-      background: var(--white); border-radius: var(--radius);
-      padding: 20px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
-      border: 2px solid var(--border);
-    }
-    .mode-toggle-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #999; margin-bottom: 10px; }
-    .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 0; }
-    .mode-btn {
-      display: flex; align-items: center; gap: 12px;
-      padding: 14px 16px; border-radius: 10px; cursor: pointer;
-      border: 2px solid var(--border); background: var(--light);
-      text-align: left; transition: all 0.2s;
-    }
-    .mode-btn:hover { border-color: var(--red); }
-    .mode-btn.active { border-color: var(--red); background: #fff5f5; }
-    .mode-icon { font-size: 1.4rem; flex-shrink: 0; }
-    .mode-text { display: flex; flex-direction: column; gap: 2px; }
-    .mode-text strong { font-size: 0.88rem; color: var(--dark); }
-    .mode-text small { font-size: 0.73rem; color: #888; }
-    .mode-btn.active .mode-text strong { color: var(--red); }
-
-    /* Direct Q panel */
-    .direct-q-panel {
-      margin-top: 16px; padding: 18px 20px;
-      background: #f0faf4; border: 2px solid #a5d6a7;
-      border-radius: 10px;
-    }
-    .dq-device-row {
-      display: flex; align-items: center; gap: 14px;
-      margin-bottom: 14px; flex-wrap: wrap;
-    }
-    .dq-device-badge {
-      background: var(--green); color: #fff;
-      font-size: 0.72rem; font-weight: 700; padding: 4px 12px;
-      border-radius: 4px; letter-spacing: 0.06em; white-space: nowrap;
-    }
-    .dq-setup { font-size: 0.82rem; color: #444; }
-    .dq-body { display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
-    .dq-note {
-      font-size: 0.78rem; color: #666; line-height: 1.6;
-      background: rgba(255,255,255,0.7); border-radius: 8px;
-      padding: 10px 14px; flex: 1; min-width: 200px; margin-top: 2px;
-    }
-
-    /* ── TRACE PANEL ── */
+    /* ── TRACE ── */
     .trace-toggle {
       width: 100%; padding: 10px 16px;
       background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.6);
@@ -266,10 +223,7 @@
       transition: background 0.2s;
     }
     .trace-toggle:hover { background: rgba(255,255,255,0.12); }
-    .trace-title {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px;
-    }
+    .trace-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px; }
     .trace-grid { display: flex; flex-direction: column; gap: 6px; }
     .trace-row {
       display: grid; grid-template-columns: 60px 1fr auto;
@@ -277,28 +231,38 @@
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
       border-radius: 8px; padding: 10px 14px;
     }
-    .trace-row.highlight {
-      background: rgba(227,0,11,0.15); border-color: rgba(227,0,11,0.3);
-    }
+    .trace-row.highlight { background: rgba(227,0,11,0.15); border-color: rgba(227,0,11,0.3); }
     .trace-step { font-size: 0.68rem; font-weight: 700; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.08em; }
     .trace-label { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-bottom: 3px; }
     .trace-expr { font-family: 'Courier New', monospace; font-size: 0.8rem; color: rgba(255,255,255,0.75); word-break: break-all; }
     .trace-result { font-family: 'Courier New', monospace; font-size: 0.9rem; font-weight: 700; color: #fff; white-space: nowrap; text-align: right; }
     .trace-row.highlight .trace-result { color: var(--yellow); font-size: 1rem; }
 
+    /* ── INFO STRIP ── */
+    .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 26px; }
+    .info-card { background: var(--white); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+    .info-card h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+    .info-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .info-card li { font-size: 0.79rem; color: #666; padding-left: 14px; position: relative; }
+    .info-card li::before { content: '▸'; position: absolute; left: 0; color: var(--yellow-dk); font-size: 0.65rem; top: 1px; }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--dark); color: rgba(255,255,255,0.3); text-align: center; padding: 18px; font-size: 0.74rem; }
+    .footer span { color: var(--red); }
+
+    /* ── PRINT ── */
     @media print {
-      .topnav, .btn-row, .hero-chips { display: none !important; }
+      .topnav, .btn-row, .hero-chips, .trace-toggle { display: none !important; }
       .hero { padding: 20px; }
       body { background: #fff; }
       .step-card, .info-card { box-shadow: none !important; border: 1px solid #ddd !important; }
-      .results-panel { background: #f0f0f0 !important; }
+      .results-panel { background: #f0f0f0 !important; color: #000 !important; }
       .annual-result { background: #e8e8e8 !important; border-color: #ccc !important; }
-      .annual-result .ar-value, .sum-card .sc-value, .results-header h2,
-      .annual-result .ar-label, .ar-unit, .sum-card .sc-step, .sum-card .sc-unit,
-      .breakdown-label, .bi-label, .bi-value, .mattel-tag { color: #222 !important; }
+      .annual-result .ar-value, .sum-card .sc-value { color: #000 !important; }
       .sum-card { background: #f8f8f8 !important; border-color: #ddd !important; }
     }
 
+    /* ── RESPONSIVE ── */
     @media (max-width: 580px) {
       .hero h1 { font-size: 1.5rem; }
       .topnav { padding: 0 14px; }
@@ -314,83 +278,88 @@
 </head>
 <body>
 
+<!-- TOP NAV -->
 <nav class="topnav">
   <div class="topnav-left">
     <div class="logo-badge">Mattel</div>
     <div class="logo-dot"></div>
-    <span class="topnav-title">Engineering Tools</span>
+    <span class="topnav-title">Global Engineering</span>
   </div>
   <div class="topnav-right">
-    <span class="topnav-tag">Festo MSE6-C2M</span>
-    <span class="topnav-plant">MBK Plant</span>
+    <span class="topnav-tag">ISO 11011 Reference</span>
+    <span class="topnav-std">ENG STANDARD</span>
   </div>
 </nav>
 
+<!-- HERO -->
 <div class="hero">
-  <div class="hero-badge">Compressed Air &middot; Productivity Tool</div>
+  <div class="hero-badge">Global Engineering Standard &middot; Compressed Air</div>
   <h1>Pressure Decay Test<br><span>Annual Leak Cost</span> Calculator</h1>
-  <p class="hero-sub">Atlas Copco Compressor &middot; Festo MSE6-C2M &middot; MBK Manufacturing Plant</p>
+  <p class="hero-sub">Festo MSE6-C2M &middot; 5-Step Calculation &middot; Applicable to All Mattel Manufacturing Sites</p>
   <div class="hero-chips">
-    <span class="chip">ISO 11011 Reference</span>
-    <span class="chip">5-Step Calculation</span>
+    <span class="chip">ISO 11011</span>
+    <span class="chip">Multi-Currency</span>
     <span class="chip red">Live Auto-Calculate</span>
-    <span class="chip">THB Cost Output</span>
+    <span class="chip">Direct Q Input</span>
     <span class="chip">Print / Export Ready</span>
   </div>
 </div>
 
 <div class="main">
 
-  <!-- MODE TOGGLE -->
-  <div class="mode-toggle-wrap">
-    <div class="mode-toggle-label">Input Mode</div>
-    <div class="mode-toggle">
-      <button class="mode-btn active" id="btn_direct" onclick="setMode('direct')">
-        <span class="mode-icon">📟</span>
-        <span class="mode-text">
-          <strong>Festo C2M Direct</strong>
-          <small>Enter Q from device display</small>
-        </span>
-      </button>
-      <button class="mode-btn" id="btn_manual" onclick="setMode('manual')">
-        <span class="mode-icon">📐</span>
-        <span class="mode-text">
-          <strong>Manual Calculation</strong>
-          <small>Calculate Q from pipe dimensions</small>
-        </span>
-      </button>
-    </div>
-    <!-- Direct Q input box -->
-    <div id="direct_q_panel" class="direct-q-panel">
-      <div class="dq-device-row">
-        <div class="dq-device-badge">Festo MSE6-C2M</div>
-        <div class="dq-setup">
-          Compressor &rarr; <strong>[Air Inlet]</strong> C2M <strong>[Air Outlet]</strong> &rarr; Machine Zone
+  <!-- SITE INFORMATION -->
+  <div class="section-label"><h2>Site Information</h2></div>
+  <div class="site-card">
+    <div class="site-card-title">Plant / Location</div>
+    <div class="site-grid">
+      <div class="field">
+        <label>Plant / Site Name</label>
+        <div class="input-wrap">
+          <input type="text" id="site_name" placeholder="e.g. MBK, Monterrey, Foshan…" style="padding-right:14px;" />
         </div>
       </div>
-      <div class="dq-body">
-        <div class="field" style="max-width:280px;">
-          <label>Leak Flow Rate Q — read from C2M display</label>
-          <div class="input-wrap">
-            <input type="number" id="q_direct" value="0" min="0" step="0.0001" style="font-size:1.3rem;font-weight:700;padding:14px 72px 14px 16px;" />
-            <span class="unit-tag" style="font-size:0.85rem;font-weight:800;color:#1B6B3A;">L/min</span>
-          </div>
-        </div>
-        <div class="dq-note">
-          Steps 1 &amp; 2 are handled internally by the C2M device.<br>
-          Enter the Q value shown on the device after the pressure decay test.
+      <div class="field">
+        <label>Country / Region</label>
+        <select id="country" onchange="onCountryChange()">
+          <option value="TH">Thailand</option>
+          <option value="MX">Mexico</option>
+          <option value="CN">China</option>
+          <option value="MY">Malaysia</option>
+          <option value="ID">Indonesia</option>
+          <option value="IN">India</option>
+          <option value="US">United States</option>
+          <option value="EU">Europe</option>
+          <option value="OTHER">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Currency</label>
+        <select id="currency_select" onchange="onCurrencyChange()">
+          <option value="THB">THB — Thai Baht</option>
+          <option value="MXN">MXN — Mexican Peso</option>
+          <option value="CNY">CNY — Chinese Yuan</option>
+          <option value="MYR">MYR — Malaysian Ringgit</option>
+          <option value="IDR">IDR — Indonesian Rupiah</option>
+          <option value="INR">INR — Indian Rupee</option>
+          <option value="USD">USD — US Dollar</option>
+          <option value="EUR">EUR — Euro</option>
+          <option value="OTHER">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tested By</label>
+        <div class="input-wrap">
+          <input type="text" id="tester_name" placeholder="Engineer name" style="padding-right:14px;" />
         </div>
       </div>
     </div>
   </div>
 
-  <div class="section-label"><h2 id="section_label_text">Cost Inputs — compressor &amp; operating schedule</h2></div>
-
-  <!-- STEPS 1 & 2 — hidden in Direct mode -->
-  <div id="manual_steps">
-  <div class="section-label" style="margin-top:0;"><h2>Pipe Dimensions &amp; Test Data</h2></div>
+  <div class="connector">↓</div>
 
   <!-- STEP 1 -->
+  <div class="section-label"><h2>Pipe Dimensions &amp; Decay Test Data</h2></div>
+
   <div class="step-card s1">
     <div class="step-header">
       <div class="step-num">1</div>
@@ -411,13 +380,15 @@
           <input type="number" id="id_mm" value="6.5" min="0" step="0.1" />
           <span class="unit-tag">mm</span>
         </div>
+        <div class="field-hint">Measure all tubes downstream of outlet</div>
       </div>
       <div class="field">
-        <label>Pipe / Zone Length</label>
+        <label>Total Zone Length</label>
         <div class="input-wrap">
           <input type="number" id="length_mm" value="5000" min="0" step="1" />
           <span class="unit-tag">mm</span>
         </div>
+        <div class="field-hint">Sum of ALL tubing inside isolated zone</div>
       </div>
     </div>
   </div>
@@ -430,7 +401,7 @@
       <div class="step-num">2</div>
       <div class="step-meta">
         <div class="step-title">Leak Flow Rate — Q (L/min)</div>
-        <div class="step-formula">Q = V(L) &times; &Delta;P &divide; (t &times; 1.013)</div>
+        <div class="step-formula">Q = V(L) &times; &Delta;P(bar) &divide; (t(min) &times; 1.013)</div>
       </div>
       <div class="step-result-badge">
         <div class="badge-label">Flow Rate</div>
@@ -440,11 +411,20 @@
     </div>
     <div class="inputs-grid">
       <div class="field">
-        <label>Pressure Drop (&Delta;P) during test</label>
+        <label>Pressure Drop (&Delta;P) — bar</label>
         <div class="input-wrap">
           <input type="number" id="delta_p" value="0.1" min="0" step="0.001" />
           <span class="unit-tag">bar</span>
         </div>
+        <div class="field-hint">If reading mbar: divide by 1,000</div>
+      </div>
+      <div class="field">
+        <label>Pressure Drop (&Delta;P) — mbar helper</label>
+        <div class="input-wrap">
+          <input type="number" id="delta_p_mbar" placeholder="e.g. 5020" min="0" step="1" />
+          <span class="unit-tag">mbar</span>
+        </div>
+        <div class="field-hint">Auto-converts to bar above</div>
       </div>
       <div class="field">
         <label>Test Duration (t)</label>
@@ -452,26 +432,27 @@
           <input type="number" id="t_min" value="1" min="0.01" step="0.01" />
           <span class="unit-tag">min</span>
         </div>
+        <div class="field-hint">Record time from start to end of test</div>
       </div>
     </div>
   </div>
 
-  </div><!-- /manual_steps -->
-
   <div class="connector">↓</div>
 
   <!-- STEP 3 -->
+  <div class="section-label"><h2>Compressor &amp; Operating Data</h2></div>
+
   <div class="step-card s3">
     <div class="step-header">
       <div class="step-num">3</div>
       <div class="step-meta">
         <div class="step-title">Cost per Liter of Compressed Air</div>
-        <div class="step-formula">Cost/L = (kW &times; THB/kWh) &divide; (FAD &times; 60)</div>
+        <div class="step-formula">Cost/L = (kW &times; <span id="cur_label_s3">THB</span>/kWh) &divide; (FAD &times; 60)</div>
       </div>
       <div class="step-result-badge">
         <div class="badge-label">Unit Cost</div>
         <div class="badge-value" id="res_costl">—</div>
-        <div style="font-size:0.68rem;color:#bbb;margin-top:2px;">THB/L</div>
+        <div style="font-size:0.68rem;color:#bbb;margin-top:2px;" id="unit_costl">THB/L</div>
       </div>
     </div>
     <div class="inputs-grid">
@@ -481,13 +462,15 @@
           <input type="number" id="kw" value="15" min="0" step="0.1" />
           <span class="unit-tag">kW</span>
         </div>
+        <div class="field-hint">Check nameplate on compressor</div>
       </div>
       <div class="field">
         <label>Electricity Tariff</label>
         <div class="input-wrap">
           <input type="number" id="thb_kwh" value="4.25" min="0" step="0.01" />
-          <span class="unit-tag">THB/kWh</span>
+          <span class="unit-tag" id="tariff_unit">THB/kWh</span>
         </div>
+        <div class="field-hint" id="tariff_hint">Thailand: 4.00–4.50 THB/kWh</div>
       </div>
       <div class="field">
         <label>Free Air Delivery (FAD)</label>
@@ -495,6 +478,7 @@
           <input type="number" id="fad" value="2500" min="1" step="1" />
           <span class="unit-tag">L/min</span>
         </div>
+        <div class="field-hint">From compressor nameplate or datasheet</div>
       </div>
     </div>
   </div>
@@ -512,7 +496,7 @@
       <div class="step-result-badge">
         <div class="badge-label">Daily Cost</div>
         <div class="badge-value" id="res_daily">—</div>
-        <div style="font-size:0.68rem;color:#bbb;margin-top:2px;">THB/day</div>
+        <div style="font-size:0.68rem;color:#bbb;margin-top:2px;" id="unit_daily">THB/day</div>
       </div>
     </div>
     <div class="inputs-grid">
@@ -522,6 +506,7 @@
           <input type="number" id="hrs_day" value="8" min="0" max="24" step="0.5" />
           <span class="unit-tag">hrs/day</span>
         </div>
+        <div class="field-hint">Actual hrs/day compressor runs</div>
       </div>
     </div>
   </div>
@@ -534,12 +519,12 @@
       <div class="step-num">5</div>
       <div class="step-meta">
         <div class="step-title">Annual Leak Cost</div>
-        <div class="step-formula">Annual = Daily Cost &times; Days/year &times; No. of Zones</div>
+        <div class="step-formula">Annual = Daily &times; Days/year &times; No. of Zones</div>
       </div>
       <div class="step-result-badge">
         <div class="badge-label">Annual Cost</div>
         <div class="badge-value" id="res_annual">—</div>
-        <div style="font-size:0.68rem;color:#bbb;margin-top:2px;">THB/year (total)</div>
+        <div style="font-size:0.68rem;color:#bbb;margin-top:2px;" id="unit_annual">THB/year</div>
       </div>
     </div>
     <div class="inputs-grid">
@@ -549,14 +534,15 @@
           <input type="number" id="days_year" value="275" min="1" max="365" step="1" />
           <span class="unit-tag">days/yr</span>
         </div>
+        <div class="field-hint">Typical manufacturing: 250–300 days</div>
       </div>
       <div class="field">
-        <label>Number of Leak Zones in Plant</label>
+        <label>Number of Leak Zones</label>
         <div class="input-wrap">
           <input type="number" id="num_zones" value="1" min="1" step="1" />
           <span class="unit-tag">zones</span>
         </div>
-        <div style="font-size:0.72rem;color:#aaa;margin-top:3px;">Scale up to total plant cost</div>
+        <div class="field-hint">Scale up to total plant cost</div>
       </div>
     </div>
   </div>
@@ -567,7 +553,7 @@
   <div class="results-panel">
     <div class="results-header">
       <h2>Results Summary</h2>
-      <span class="mattel-tag">MATTEL &middot; MBK</span>
+      <span class="mattel-tag">MATTEL &middot; GLOBAL ENGINEERING</span>
     </div>
 
     <div class="btn-row">
@@ -590,39 +576,39 @@
       <div class="sum-card">
         <div class="sc-step">Step 3</div>
         <div class="sc-value" id="sum_cl">—</div>
-        <div class="sc-unit">Cost/Liter (THB)</div>
+        <div class="sc-unit" id="sum_cl_unit">Cost/Liter</div>
       </div>
       <div class="sum-card">
         <div class="sc-step">Step 4</div>
         <div class="sc-value" id="sum_d">—</div>
-        <div class="sc-unit">Daily Cost (THB)</div>
+        <div class="sc-unit" id="sum_d_unit">Daily Cost</div>
       </div>
     </div>
 
     <div class="annual-result">
-      <div class="ar-label">Estimated Annual Compressed Air Leak Cost (Total Plant)</div>
+      <div class="ar-label">Estimated Annual Compressed Air Leak Cost — Total Plant</div>
       <div class="ar-value" id="sum_a">—</div>
-      <div class="ar-unit">THB / Year</div>
-      <div style="display:flex;justify-content:center;gap:24px;margin-top:10px;flex-wrap:wrap;">
+      <div class="ar-unit" id="ar_unit">— / Year</div>
+      <div style="display:flex;justify-content:center;gap:24px;margin-top:14px;flex-wrap:wrap;">
         <div style="text-align:center;">
           <div style="font-size:0.68rem;color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;">Per Zone</div>
-          <div style="font-size:1rem;font-weight:700;color:rgba(255,255,255,0.6);font-family:'Courier New',monospace;" id="sum_a_zone">—</div>
-          <div style="font-size:0.68rem;color:rgba(255,255,255,0.25);">THB/yr/zone</div>
+          <div style="font-size:1rem;font-weight:700;color:rgba(255,255,255,0.65);font-family:'Courier New',monospace;" id="sum_a_zone">—</div>
+          <div style="font-size:0.67rem;color:rgba(255,255,255,0.25);" id="sum_a_zone_unit">/ yr / zone</div>
         </div>
         <div style="width:1px;background:rgba(255,255,255,0.1);"></div>
         <div style="text-align:center;">
           <div style="font-size:0.68rem;color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;">Zones</div>
-          <div style="font-size:1rem;font-weight:700;color:rgba(255,255,255,0.6);font-family:'Courier New',monospace;" id="sum_zones_disp">—</div>
-          <div style="font-size:0.68rem;color:rgba(255,255,255,0.25);">× zones</div>
+          <div style="font-size:1rem;font-weight:700;color:rgba(255,255,255,0.65);font-family:'Courier New',monospace;" id="sum_zones_disp">—</div>
+          <div style="font-size:0.67rem;color:rgba(255,255,255,0.25);">zones</div>
         </div>
         <div style="width:1px;background:rgba(255,255,255,0.1);"></div>
         <div style="text-align:center;">
           <div style="font-size:0.68rem;color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;">% FAD Lost</div>
           <div style="font-size:1rem;font-weight:700;color:#ffb74d;font-family:'Courier New',monospace;" id="sum_fad_pct">—</div>
-          <div style="font-size:0.68rem;color:rgba(255,255,255,0.25);">of compressor output</div>
+          <div style="font-size:0.67rem;color:rgba(255,255,255,0.25);">of compressor output</div>
         </div>
       </div>
-      <div class="ar-sub" id="ar_sub" style="margin-top:12px;">Fill in the parameters above and click Calculate</div>
+      <div class="ar-sub" id="ar_sub">Fill in the parameters above and click Calculate</div>
     </div>
 
     <div class="breakdown-label">Cost Severity Indicator</div>
@@ -630,10 +616,10 @@
       <div class="breakdown-bar" id="intensity_bar" style="width:0%"></div>
     </div>
     <div class="breakdown-items">
-      <div class="bi"><div class="bi-label">Low</div><div class="bi-value">&lt;500</div></div>
-      <div class="bi"><div class="bi-label">Moderate</div><div class="bi-value">500–5K</div></div>
-      <div class="bi"><div class="bi-label">High</div><div class="bi-value">5K–50K</div></div>
-      <div class="bi"><div class="bi-label">Critical</div><div class="bi-value">&gt;50K</div></div>
+      <div class="bi"><div class="bi-label">Low</div><div class="bi-value" id="sev_low">&lt;500</div></div>
+      <div class="bi"><div class="bi-label">Moderate</div><div class="bi-value" id="sev_mod">500–5K</div></div>
+      <div class="bi"><div class="bi-label">High</div><div class="bi-value" id="sev_high">5K–50K</div></div>
+      <div class="bi"><div class="bi-label">Critical</div><div class="bi-value" id="sev_crit">&gt;50K</div></div>
     </div>
 
     <!-- CALCULATION TRACE -->
@@ -641,12 +627,12 @@
       <button class="trace-toggle" onclick="toggleTrace()" id="traceBtn">
         &#128203; Show Calculation Trace
       </button>
-      <div id="tracePanel" style="display:none; margin-top:14px;">
+      <div id="tracePanel" style="display:none;margin-top:14px;">
         <div class="trace-title">Step-by-Step Formula Verification</div>
         <div class="trace-grid">
           <div class="trace-row">
             <div class="trace-step">Step 1</div>
-            <div class="trace-body">
+            <div>
               <div class="trace-label">Zone Volume</div>
               <div class="trace-expr" id="tr_v">—</div>
             </div>
@@ -654,7 +640,7 @@
           </div>
           <div class="trace-row">
             <div class="trace-step">Step 2</div>
-            <div class="trace-body">
+            <div>
               <div class="trace-label">Leak Flow Rate</div>
               <div class="trace-expr" id="tr_q">—</div>
             </div>
@@ -662,7 +648,7 @@
           </div>
           <div class="trace-row">
             <div class="trace-step">Step 3</div>
-            <div class="trace-body">
+            <div>
               <div class="trace-label">Cost per Liter</div>
               <div class="trace-expr" id="tr_cl">—</div>
             </div>
@@ -670,7 +656,7 @@
           </div>
           <div class="trace-row">
             <div class="trace-step">Step 4</div>
-            <div class="trace-body">
+            <div>
               <div class="trace-label">Daily Leak Cost</div>
               <div class="trace-expr" id="tr_d">—</div>
             </div>
@@ -678,7 +664,7 @@
           </div>
           <div class="trace-row highlight">
             <div class="trace-step">Step 5</div>
-            <div class="trace-body">
+            <div>
               <div class="trace-label">Annual Leak Cost</div>
               <div class="trace-expr" id="tr_a">—</div>
             </div>
@@ -692,37 +678,39 @@
   <!-- INFO CARDS -->
   <div class="info-strip">
     <div class="info-card">
-      <h4>Equipment Reference</h4>
+      <h4>Measurement Method</h4>
       <ul>
-        <li>Festo MSE6-C2M measures Q automatically</li>
-        <li>Atlas Copco — check nameplate kW &amp; FAD</li>
-        <li>1.013 = atmospheric pressure constant</li>
+        <li>Festo MSE6-C2M measures Q directly</li>
+        <li>Or use Steps 1–2 with pipe dimensions</li>
+        <li>1.013 bar = atmospheric pressure constant</li>
+        <li>ISO 11011 compressed air audit reference</li>
       </ul>
     </div>
     <div class="info-card">
-      <h4>Typical MBK Values</h4>
+      <h4>Global Reference Tariffs</h4>
       <ul>
-        <li>Electricity: 4.00–4.50 THB/kWh</li>
-        <li>Operating: 250–300 days/year</li>
-        <li>Shifts: 8, 16, or 24 hrs/day</li>
+        <li>Thailand: 4.00–4.50 THB/kWh</li>
+        <li>Mexico: 1.50–2.50 MXN/kWh</li>
+        <li>China: 0.50–0.80 CNY/kWh</li>
+        <li>USA: 0.10–0.15 USD/kWh</li>
       </ul>
     </div>
     <div class="info-card">
-      <h4>How to Use</h4>
+      <h4>Zone Volume — What to Include</h4>
       <ul>
-        <li>Enter pipe dimensions for zone volume</li>
-        <li>Run decay test — record &Delta;P and time</li>
-        <li>Enter compressor specs for cost/L</li>
-        <li>Results update live as you type</li>
+        <li>All tubing downstream of C2M outlet</li>
+        <li>All branch lines inside the machine</li>
+        <li>Tubing to each cylinder and valve</li>
+        <li>NOT the supply side / inlet tubing</li>
       </ul>
     </div>
     <div class="info-card">
       <h4>Cost Severity Guide</h4>
       <ul>
-        <li>&lt; 500 THB/yr — Acceptable</li>
-        <li>500–5,000 — Monitor &amp; plan fix</li>
-        <li>5,000–50,000 — Priority repair</li>
-        <li>&gt; 50,000 — Immediate action</li>
+        <li>&lt; 1% FAD lost — Acceptable</li>
+        <li>1–5% FAD lost — Monitor &amp; plan fix</li>
+        <li>5–10% FAD lost — Priority repair</li>
+        <li>&gt; 10% FAD lost — Immediate action</li>
       </ul>
     </div>
   </div>
@@ -730,29 +718,77 @@
 </div>
 
 <div class="footer">
-  &copy; <span id="yr"></span> Mattel, Inc. &middot; MBK Plant Engineering &middot;
-  Pressure Decay Leak Cost Calculator &middot; <span>Internal Use Only</span>
+  &copy; <span id="yr"></span> Mattel, Inc. &middot; Global Engineering Standard &middot;
+  Compressed Air Leak Cost Calculator &middot; <span>Internal Use Only</span>
 </div>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  let currentMode = 'direct'; // 'direct' or 'manual'
+  // Country → currency + tariff defaults
+  const COUNTRY_MAP = {
+    TH:    { currency: 'THB', tariff: 4.25,  hint: 'Thailand: 4.00–4.50 THB/kWh' },
+    MX:    { currency: 'MXN', tariff: 2.00,  hint: 'Mexico: 1.50–2.50 MXN/kWh' },
+    CN:    { currency: 'CNY', tariff: 0.65,  hint: 'China: 0.50–0.80 CNY/kWh' },
+    MY:    { currency: 'MYR', tariff: 0.44,  hint: 'Malaysia: 0.35–0.55 MYR/kWh' },
+    ID:    { currency: 'IDR', tariff: 1400,  hint: 'Indonesia: 1,200–1,600 IDR/kWh' },
+    IN:    { currency: 'INR', tariff: 6.50,  hint: 'India: 5.00–8.00 INR/kWh' },
+    US:    { currency: 'USD', tariff: 0.12,  hint: 'USA: 0.10–0.15 USD/kWh' },
+    EU:    { currency: 'EUR', tariff: 0.22,  hint: 'Europe: 0.15–0.30 EUR/kWh' },
+    OTHER: { currency: 'OTHER', tariff: 1.00, hint: 'Enter your local electricity tariff' }
+  };
 
-  function setMode(mode) {
-    currentMode = mode;
-    document.getElementById('manual_steps').style.display   = mode === 'manual' ? 'block' : 'none';
-    document.getElementById('direct_q_panel').style.display = mode === 'direct' ? 'block' : 'none';
-    document.getElementById('btn_direct').classList.toggle('active', mode === 'direct');
-    document.getElementById('btn_manual').classList.toggle('active', mode === 'manual');
-    document.getElementById('section_label_text').textContent =
-      mode === 'direct'
-        ? 'Cost Inputs — compressor & operating schedule'
-        : 'Pipe Dimensions, Test Data & Cost Inputs';
+  // Severity thresholds per currency (approximate equivalents to 500/5000/50000 THB)
+  const SEV = {
+    THB:   [500,     5000,     50000],
+    MXN:   [400,     4000,     40000],
+    CNY:   [100,     1000,     10000],
+    MYR:   [60,      600,      6000],
+    IDR:   [200000,  2000000,  20000000],
+    INR:   [1500,    15000,    150000],
+    USD:   [15,      150,      1500],
+    EUR:   [13,      130,      1300],
+    OTHER: [500,     5000,     50000],
+  };
+
+  let curSymbol = 'THB';
+
+  function onCountryChange() {
+    const c = document.getElementById('country').value;
+    const m = COUNTRY_MAP[c];
+    document.getElementById('currency_select').value = m.currency;
+    document.getElementById('thb_kwh').value = m.tariff;
+    document.getElementById('tariff_hint').textContent = m.hint;
+    applyCurrency(m.currency);
     calculate();
   }
 
+  function onCurrencyChange() {
+    applyCurrency(document.getElementById('currency_select').value);
+    calculate();
+  }
+
+  function applyCurrency(cur) {
+    curSymbol = cur === 'OTHER' ? '?' : cur;
+    document.getElementById('tariff_unit').textContent   = curSymbol + '/kWh';
+    document.getElementById('cur_label_s3').textContent  = curSymbol;
+    document.getElementById('unit_costl').textContent    = curSymbol + '/L';
+    document.getElementById('unit_daily').textContent    = curSymbol + '/day';
+    document.getElementById('unit_annual').textContent   = curSymbol + '/year';
+    document.getElementById('ar_unit').textContent       = curSymbol + ' / Year';
+    document.getElementById('sum_cl_unit').textContent   = 'Cost/L (' + curSymbol + ')';
+    document.getElementById('sum_d_unit').textContent    = 'Daily (' + curSymbol + ')';
+    document.getElementById('sum_a_zone_unit').textContent = curSymbol + '/yr/zone';
+
+    const sv = SEV[cur] || SEV['OTHER'];
+    document.getElementById('sev_low').textContent  = '<' + fmt(sv[0],0);
+    document.getElementById('sev_mod').textContent  = fmt(sv[0],0) + '–' + fmt(sv[1],0);
+    document.getElementById('sev_high').textContent = fmt(sv[1],0) + '–' + fmt(sv[2],0);
+    document.getElementById('sev_crit').textContent = '>' + fmt(sv[2],0);
+  }
+
   function val(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
   function fmt(n, dec) {
     if (!isFinite(n)) return '—';
     return n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -763,6 +799,22 @@
     if (Math.abs(n) >= 10)   return fmt(n, 2);
     return fmt(n, 4);
   }
+
+  // mbar → bar auto-sync
+  document.getElementById('delta_p_mbar').addEventListener('input', function() {
+    const mbar = parseFloat(this.value);
+    if (!isNaN(mbar)) {
+      document.getElementById('delta_p').value = (mbar / 1000).toFixed(4);
+    }
+    calculate();
+  });
+  document.getElementById('delta_p').addEventListener('input', function() {
+    const bar = parseFloat(this.value);
+    if (!isNaN(bar)) {
+      document.getElementById('delta_p_mbar').value = Math.round(bar * 1000);
+    }
+    calculate();
+  });
 
   function calculate() {
     const ID     = val('id_mm');
@@ -776,15 +828,13 @@
     const days   = val('days_year');
     const zones  = Math.max(1, val('num_zones') || 1);
 
-    // Step 1 & 2: use device Q directly, or calculate from pipe dimensions
-    const V        = Math.PI * Math.pow(ID / 2, 2) * Len / 1_000_000;   // Step 1
-    const Q_calc   = t > 0 ? (V * dP) / (t * 1.013) : 0;                // Step 2 manual
-    const Q        = currentMode === 'direct' ? val('q_direct') : Q_calc;
-    const costL    = FAD > 0 ? (kW * tariff) / (FAD * 60) : 0;          // Step 3
-    const daily    = Q * costL * 60 * hrs;                                // Step 4
-    const annualPZ = daily * days;                                         // Step 5 per zone
-    const annual   = annualPZ * zones;                                     // Step 5 total
-    const fadPct   = FAD > 0 ? (Q * zones / FAD) * 100 : 0;             // % of FAD lost
+    const V        = Math.PI * Math.pow(ID / 2, 2) * Len / 1_000_000;
+    const Q        = t > 0 ? (V * dP) / (t * 1.013) : 0;
+    const costL    = FAD > 0 ? (kW * tariff) / (FAD * 60) : 0;
+    const daily    = Q * costL * 60 * hrs;
+    const annualPZ = daily * days;
+    const annual   = annualPZ * zones;
+    const fadPct   = FAD > 0 ? (Q * zones / FAD) * 100 : 0;
 
     // Step badge results
     document.getElementById('res_v').textContent      = fmtShort(V);
@@ -800,23 +850,19 @@
     document.getElementById('sum_d').textContent  = fmt(daily, 2);
     document.getElementById('sum_a').textContent  = fmt(annual, 2);
 
-    // Per-zone / zones / FAD% breakdown
-    document.getElementById('sum_a_zone').textContent   = fmt(annualPZ, 2);
+    document.getElementById('sum_a_zone').textContent    = fmt(annualPZ, 2);
     document.getElementById('sum_zones_disp').textContent = zones.toString();
-    document.getElementById('sum_fad_pct').textContent  = fmt(fadPct, 4) + '%';
+    document.getElementById('sum_fad_pct').textContent   = fmt(fadPct, 4) + '%';
 
-    // Severity (based on total)
+    // Severity
+    const sv = SEV[curSymbol] || SEV['OTHER'];
     const sub = document.getElementById('ar_sub');
     if (annual > 0) {
       let msg = '', color = '';
-      if (annual < 500)        { msg = 'Acceptable — monitor periodically';            color = '#7ed9a8'; }
-      else if (annual < 5000)  { msg = 'Moderate — plan maintenance within 3 months';  color = '#ffe082'; }
-      else if (annual < 50000) { msg = 'High — priority repair recommended';            color = '#ffb74d'; }
-      else                     { msg = 'Critical — immediate action required!';          color = '#ff5252'; }
-      // Extra context when result seems low
-      if (annualPZ < 10 && zones === 1) {
-        msg += ' (Single small zone — try increasing No. of Zones for total plant cost)';
-      }
+      if      (annual < sv[0]) { msg = 'Acceptable — monitor periodically';           color = '#7ed9a8'; }
+      else if (annual < sv[1]) { msg = 'Moderate — plan maintenance within 3 months'; color = '#ffe082'; }
+      else if (annual < sv[2]) { msg = 'High — priority repair recommended';          color = '#ffb74d'; }
+      else                     { msg = 'Critical — immediate action required!';        color = '#ff5252'; }
       sub.textContent = msg;
       sub.style.color = color;
     } else {
@@ -824,28 +870,21 @@
       sub.style.color = '';
     }
 
-    const pct = annual > 0 ? Math.min(Math.log10(annual + 1) / Math.log10(200001) * 100, 100) : 0;
+    const pct = annual > 0 ? Math.min(Math.log10(annual + 1) / Math.log10(sv[2] * 4 + 1) * 100, 100) : 0;
     document.getElementById('intensity_bar').style.width = pct + '%';
 
     // Calculation trace
     const n = (x, d) => isFinite(x) ? x.toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d}) : '—';
-    if (currentMode === 'direct') {
-      document.getElementById('tr_v').textContent   = 'Measured directly by Festo MSE6-C2M device';
-      document.getElementById('tr_v_r').textContent = '(internal)';
-      document.getElementById('tr_q').textContent   = `Q read from C2M display = ${n(Q,6)} L/min`;
-      document.getElementById('tr_q_r').textContent = `= ${n(Q,6)} L/min`;
-    } else {
-      document.getElementById('tr_v').textContent   = `π × (${ID}/2)² × ${Len} ÷ 1,000,000`;
-      document.getElementById('tr_v_r').textContent = `= ${n(V,6)} L`;
-      document.getElementById('tr_q').textContent   = `${n(V,6)} × ${dP} ÷ (${t} × 1.013)`;
-      document.getElementById('tr_q_r').textContent = `= ${n(Q,8)} L/min`;
-    }
+    document.getElementById('tr_v').textContent   = `π × (${ID}/2)² × ${Len} ÷ 1,000,000`;
+    document.getElementById('tr_v_r').textContent = `= ${n(V,6)} L`;
+    document.getElementById('tr_q').textContent   = `${n(V,6)} × ${dP} ÷ (${t} × 1.013)`;
+    document.getElementById('tr_q_r').textContent = `= ${n(Q,8)} L/min`;
     document.getElementById('tr_cl').textContent  = `(${kW} × ${tariff}) ÷ (${FAD} × 60)`;
-    document.getElementById('tr_cl_r').textContent= `= ${n(costL,8)} THB/L`;
+    document.getElementById('tr_cl_r').textContent= `= ${n(costL,8)} ${curSymbol}/L`;
     document.getElementById('tr_d').textContent   = `${n(Q,8)} × ${n(costL,8)} × 60 × ${hrs}`;
-    document.getElementById('tr_d_r').textContent = `= ${n(daily,6)} THB/day`;
-    document.getElementById('tr_a').textContent   = `${n(daily,6)} × ${days} × ${zones} zones`;
-    document.getElementById('tr_a_r').textContent = `= ${n(annual,2)} THB/yr`;
+    document.getElementById('tr_d_r').textContent = `= ${n(daily,4)} ${curSymbol}/day`;
+    document.getElementById('tr_a').textContent   = `${n(daily,4)} × ${days} × ${zones} zones`;
+    document.getElementById('tr_a_r').textContent = `= ${n(annual,2)} ${curSymbol}/yr`;
   }
 
   function toggleTrace() {
@@ -857,16 +896,27 @@
   }
 
   function resetAll() {
+    document.getElementById('country').value = 'TH';
+    document.getElementById('currency_select').value = 'THB';
+    document.getElementById('site_name').value = '';
+    document.getElementById('tester_name').value = '';
     const defaults = {
-      id_mm: '6.5', length_mm: '5000', delta_p: '0.1', t_min: '1',
-      kw: '15', thb_kwh: '4.25', fad: '2500', hrs_day: '8', days_year: '275', num_zones: '1'
+      id_mm: '6.5', length_mm: '5000', delta_p: '0.1', delta_p_mbar: '100',
+      t_min: '1', kw: '15', thb_kwh: '4.25', fad: '2500',
+      hrs_day: '8', days_year: '275', num_zones: '1'
     };
     Object.entries(defaults).forEach(([id, v]) => document.getElementById(id).value = v);
+    onCountryChange();
     calculate();
   }
 
-  document.querySelectorAll('input').forEach(el => el.addEventListener('input', calculate));
-  setMode('direct'); // start in Festo C2M Direct mode
+  // Live update
+  ['id_mm','length_mm','t_min','kw','thb_kwh','fad','hrs_day','days_year','num_zones'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calculate);
+  });
+
+  // Init
+  applyCurrency('THB');
   calculate();
 </script>
 </body>
